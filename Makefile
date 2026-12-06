@@ -31,6 +31,13 @@ reformat: black-reformat isort-reformat ruff-fix
 pytest:
 	@$(PYTHON) -m pytest
 
-# Cleanup
+# Building library
 clean:
-	find . -type f -name "*.pyc" -delete && find . -type d -name "__pycache__" -delete
+	find . -type f -name "*.pyc" -delete
+	find . -type d -name "__pycache__" -delete
+	rm -Rif *.egg-info/
+	rm -Rif .cache
+	rm -Rif build
+	rm -Rif dist
+build: setup
+	@$(PYTHON) -m build

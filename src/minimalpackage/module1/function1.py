@@ -1,3 +1,3 @@
-def function1():
+def function1() -> str:
     """Doctsring"""
     return "function1"

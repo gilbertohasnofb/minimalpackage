@@ -1,7 +1,7 @@
 PYTHON := .venv/bin/python
 
-.PHONY: black-check black-reformat clean check  isort-check isort-reformat reformat ruff-check \
-	ruff-fix setup test
+.PHONY: black-check black-reformat clean checks isort-check isort-reformat reformat ruff-check \
+	ruff-fix setup pytest
 
 # Setup
 .venv/.installed: requirements.txt requirements-dev.txt requirements-test.txt
@@ -24,11 +24,11 @@ ruff-check:
 	@$(PYTHON) -m ruff check .
 ruff-fix:
 	@$(PYTHON) -m ruff check --fix .
-check: black-check  isort-check ruff-check
+checks: black-check  isort-check ruff-check
 reformat: black-reformat isort-reformat ruff-fix
 
 # Unit testing
-test:
+pytest:
 	@$(PYTHON) -m pytest
 
 # Cleanup

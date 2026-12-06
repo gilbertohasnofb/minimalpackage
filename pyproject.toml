@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=80.9.0", "wheel"]
+requires = ["setuptools>=80.9.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,41 +7,24 @@ name = "minimalpackage"
 description = "A minimal, working example of how to structure a proper installable Python package."
 authors = [{name = "Gilberto Agostinho", email = "gilbertohasnofb@gmail.com"}]
 readme = "README.md"
-license = {file = "LICENSE"}
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dynamic = ["version", "dependencies", "optional-dependencies"]
 keywords = ["minimalpackage", "template"]
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
 ]
 
 [project.urls]
-homepage = "https://github.com/gilbertohasnofb/minimalpackage"
-documentation = "https://github.com/gilbertohasnofb/minimalpackage"
-source = "https://github.com/gilbertohasnofb/minimalpackage"
-
-[tool.pytest.ini_options]
-pythonpath = "src"
-testpaths = "tests"
-
-[tool.setuptools]
-include-package-data = true
-packages = ["minimalpackage"]
-package-dir = { "" = "src" }
-
-[tool.setuptools.package-data]
-"minimalpackage" = ["*.json"]
-
-[tool.setuptools.dynamic]
-version = {attr = "minimalpackage._version.__version__"}
-dependencies = {file = ["requirements.txt"]}
-optional-dependencies.dev = {file = ["requirements-dev.txt"]}
-optional-dependencies.test = {file = ["requirements-test.txt"]}
+Homepage = "https://github.com/gilbertohasnofb/minimalpackage"
+Documentation = "https://github.com/gilbertohasnofb/minimalpackage"
+Source = "https://github.com/gilbertohasnofb/minimalpackage"
+Issues = "https://github.com/gilbertohasnofb/minimalpackage/issues"
 
 [tool.black]
 line-length = 100
@@ -56,18 +39,36 @@ known_first_party = ["minimalpackage"]
 
 [tool.ruff]
 line-length = 100
-builtins = ["spark", "dbutils", "display"]
 
 [tool.ruff.lint]
 select = [
-    "E", "W", "F", "D101", "D102", "D103", "D104", "D105", "D201", "D202", "D204", "D207", "D208",
-    "D213", "D214", "D215", "D300", "D301", "D403", "D405", "D410", "D411", "D414",
+    "E", "W", "F", "ANN", "D101", "D102", "D103", "D104", "D105", "D201", "D202", "D204", "D207",
+    "D208", "D213", "D214", "D215", "D300", "D301", "D403", "D405", "D410", "D411", "D414",
 ]
-ignore = ["E203"]
+ignore = ["E203", "ANN002", "ANN003", "ANN401"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
 [tool.ruff.lint.per-file-ignores]
-"main.py" = ["D103"]
-"tests/**" = ["D101", "D102", "D103", "D104", "D105"]
+"tests/**" = ["ANN", "D101", "D102", "D103", "D104", "D105"]
+
+[tool.pytest.ini_options]
+pythonpath = "src"
+testpaths = "tests"
+
+[tool.setuptools]
+include-package-data = true
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"minimalpackage" = ["*.json"]
+
+[tool.setuptools.dynamic]
+version = {attr = "minimalpackage._version.__version__"}
+dependencies = {file = ["requirements.txt"]}
+optional-dependencies.dev = {file = ["requirements-dev.txt"]}
+optional-dependencies.test = {file = ["requirements-test.txt"]}

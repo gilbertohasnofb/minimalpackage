@@ -1,5 +1,5 @@
 name: Minimal Package
-run-name: Minimal Package | Pull Request Checker | ${{ github.actor }}
+run-name: Minimal Package | CI | ${{ github.actor }}
 
 on:
   push:

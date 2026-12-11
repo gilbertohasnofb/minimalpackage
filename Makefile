@@ -1,7 +1,18 @@
 PYTHON := .venv/bin/python
 
-.PHONY: build black-check black-reformat clean checks isort-check isort-reformat reformat \
-	ruff-check ruff-fix setup pytest
+.PHONY: black-check \
+		black-reformat \
+		build \
+		build-check \
+		check \
+		clean \
+		isort-check \
+		isort-reformat \
+		pytest \
+		reformat \
+		ruff-check \
+		ruff-fix \
+		setup
 
 # Setup
 .venv/.installed: requirements.txt requirements-dev.txt requirements-test.txt
@@ -20,11 +31,13 @@ black-reformat:
 	@$(PYTHON) -m black .
 isort-check:
 	@$(PYTHON) -m isort --check-only --diff .
+isort-reformat:
+	@$(PYTHON) -m isort .
 ruff-check:
 	@$(PYTHON) -m ruff check .
 ruff-fix:
 	@$(PYTHON) -m ruff check --fix .
-checks: black-check  isort-check ruff-check
+check: black-check isort-check ruff-check
 reformat: black-reformat isort-reformat ruff-fix
 
 # Unit testing
@@ -33,11 +46,10 @@ pytest:
 
 # Building library
 clean:
-	find . -type f -name "*.pyc" -delete
-	find . -type d -name "__pycache__" -delete
-	rm -Rif *.egg-info/
-	rm -Rif .cache
-	rm -Rif build
-	rm -Rif dist
-build: setup
+	find . -type f -name "*.pyc" -not -path "./.venv/*" -delete
+	find . -type d -name "__pycache__" -not -path "./.venv/*" -exec rm -rf {} +
+	rm -rf *.egg-info .cache build dist
+build:
 	@$(PYTHON) -m build
+build-check:
+	@$(PYTHON) -m twine check --strict dist/*

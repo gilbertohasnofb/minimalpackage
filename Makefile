@@ -49,7 +49,7 @@ clean:
 	find . -type f -name "*.pyc" -not -path "./.venv/*" -delete
 	find . -type d -name "__pycache__" -not -path "./.venv/*" -exec rm -rf {} +
 	rm -rf *.egg-info .cache build dist
-build:
+build: clean setup
 	@$(PYTHON) -m build
-build-check:
+build-check: build
 	@$(PYTHON) -m twine check --strict dist/*
